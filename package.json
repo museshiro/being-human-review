@@ -1,0 +1,1 @@
+{"description":"Funniest One-Line Review of Being Human Wins — a one-line review written to /output/entry.txt","license":"MIT","main":"main.ts","name":"being-human-review","scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
