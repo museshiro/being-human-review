@@ -6,16 +6,28 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const review =
+// The review itself: one line, three escalating complaints about the
+// human condition, capped with a star rating as the punchline.
+const REVIEW_LINE =
   "No pause button, hunger returns hourly, and my joints now provide sound effects on stairs — 2/5 stars.";
 
 function main(): void {
-  // Create the output directory if it does not exist yet.
-  // The directory itself is never removed.
-  mkdirSync("/output", { recursive: true });
+  // Guard: the entry must stay a single non-empty line before writing.
+  if (REVIEW_LINE.length === 0 || REVIEW_LINE.includes("\n")) {
+    throw new Error("REVIEW_LINE must be one non-empty line");
+  }
 
-  // Write the review followed by a single trailing newline.
-  writeFileSync("/output/entry.txt", review + "\n", "utf8");
+  try {
+    // Create the output directory if it does not exist yet.
+    // The directory itself is never removed.
+    mkdirSync("/output", { recursive: true });
+
+    // Write the review followed by a single trailing newline.
+    writeFileSync("/output/entry.txt", REVIEW_LINE + "\n", "utf8");
+  } catch (error) {
+    console.error("Failed to write /output/entry.txt:", error);
+    process.exitCode = 1;
+  }
 }
 
 main();
